@@ -6,8 +6,14 @@ import type { Filter, Task } from "../../types/task";
 
 const FILTERS: Filter[] = ["all", "active", "done"];
 
+const STARTER_TASKS: Task[] = [
+  { id: "1", title: "Set up the project", done: true },
+  { id: "2", title: "Build the components", done: false },
+  { id: "3", title: "Submit Assignment 1", done: false },
+];
+
 export function TaskBoard() {
-  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
+  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", STARTER_TASKS);
   const [filter, setFilter] = useLocalStorage<Filter>("filter", "all");
 
   const add = (title: string) =>
